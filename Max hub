@@ -1,0 +1,25 @@
+-- GigiHub Secure Loader
+
+local function xor(a,b)
+	local c=""
+	for i=1,#a do
+		local x=string.byte(a,i)
+		local y=string.byte(b,((i-1)%#b)+1)
+		c=c..string.char(bit32.bxor(x,y))
+	end
+	return c
+end
+
+local KEY="GIGI_HUB_PRIVATE_KEY_2026"
+
+local DATA=[[
+-- AQUÍ PEGAS EL TEXTO CIFRADO (NO LEGIBLE)
+]]
+
+local ok,err=pcall(function()
+	loadstring(xor(DATA,KEY))()
+end)
+
+if not ok then
+	warn("GigiHub failed to load")
+end
